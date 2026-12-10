@@ -99,13 +99,14 @@ export const JobsProvider = ({ children }) => {
   };
 
   const updateApplicationStatus = async (applicationId, newStatus) => {
-    const { application } = await api(`/applications/${applicationId}`, {
+    const { application, alert } = await api(`/applications/${applicationId}`, {
       method: 'PATCH',
       body: { status: newStatus },
     });
     setApplications((prev) =>
       prev.map((app) => (app.id === applicationId ? application : app))
     );
+    return { application, alert };
   };
 
   const getJobsByRecruiter = (recruiterEmail) => {

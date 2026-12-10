@@ -15,7 +15,6 @@ import { Footer } from '../components/Footer';
 import { StatCard } from '../components/StatCard';
 import { UploadCard } from '../components/UploadCard';
 import { Timeline } from '../components/Timeline';
-import { SkillRadar } from '../components/SkillRadar';
 import { PortfolioQR } from '../components/PortfolioQR';
 import { ProofModal } from '../components/ProofModal';
 import { NotificationToast } from '../components/NotificationToast';
@@ -42,6 +41,7 @@ export const StudentDashboard = () => {
   const [prefillData, setPrefillData] = useState(null);
   const [prefillKey, setPrefillKey] = useState(0);
   const [highlightedActivityId, setHighlightedActivityId] = useState(null);
+  const [highlightedApplicationId, setHighlightedApplicationId] = useState(null);
 
   // Modal & Toast state
   const [selectedProof, setSelectedProof] = useState(null);
@@ -85,6 +85,24 @@ export const StudentDashboard = () => {
     };
     window.addEventListener('skillvault:navigate-activity', handleNavigateActivity);
     return () => window.removeEventListener('skillvault:navigate-activity', handleNavigateActivity);
+  }, []);
+
+  useEffect(() => {
+    const handleNavigateJobs = (e) => {
+      const applicationId = e.detail?.applicationId;
+      if (applicationId) {
+        setHighlightedApplicationId(applicationId);
+        setTimeout(() => setHighlightedApplicationId(null), 5000);
+      }
+      const el =
+        (applicationId && document.getElementById(`application-${applicationId}`)) ||
+        document.getElementById('jobs-section');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
+    window.addEventListener('skillvault:navigate-jobs', handleNavigateJobs);
+    return () => window.removeEventListener('skillvault:navigate-jobs', handleNavigateJobs);
   }, []);
 
   const handleShowToast = (toastObj) => {
@@ -410,12 +428,7 @@ export const StudentDashboard = () => {
         />
 
         {/* =========================================================================
-            SECTION 4: AI SKILL-GAP & CAREER DASHBOARD
-           ========================================================================= */}
-        <SkillRadar activities={activities} />
-
-        {/* =========================================================================
-            SECTION 5: JOBS FOR YOU (MATCHED TO VERIFIED SKILLS)
+            SECTION 4: JOBS FOR YOU (MATCHED TO VERIFIED SKILLS)
            ========================================================================= */}
         <section id="jobs-section" className="mb-14 scroll-mt-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-white/[0.06]">
@@ -583,7 +596,10 @@ export const StudentDashboard = () => {
               </span>
             </div>
 
-            <ApplicationTracker applications={studentApplications} />
+            <ApplicationTracker
+              applications={studentApplications}
+              highlightedApplicationId={highlightedApplicationId}
+            />
           </div>
         </section>
 

@@ -10,7 +10,8 @@ import {
   Bell,
   CheckCircle2,
   XCircle,
-  CheckCheck
+  CheckCheck,
+  Briefcase
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationsContext';
@@ -50,6 +51,14 @@ export const Navbar = () => {
       navigate('/student');
     }
     setTimeout(() => {
+      if (notif.type === 'job' || notif.jobId || notif.applicationId) {
+        window.dispatchEvent(
+          new CustomEvent('skillvault:navigate-jobs', {
+            detail: { applicationId: notif.applicationId, jobId: notif.jobId }
+          })
+        );
+        return;
+      }
       window.dispatchEvent(
         new CustomEvent('skillvault:navigate-activity', {
           detail: { activityId: notif.activityId }
@@ -107,13 +116,6 @@ export const Navbar = () => {
               className="px-4 py-1.5 text-xs font-medium text-[#9FB0AD] hover:text-[#F3F1EA] hover:bg-white/[0.04] rounded-full transition-colors cursor-pointer"
             >
               My Activities
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('skills-section')}
-              className="px-4 py-1.5 text-xs font-medium text-[#9FB0AD] hover:text-[#F3F1EA] hover:bg-white/[0.04] rounded-full transition-colors cursor-pointer"
-            >
-              AI Skill-Gap
             </button>
             <button
               type="button"
@@ -198,6 +200,7 @@ export const Navbar = () => {
                       ) : (
                         studentNotifications.map((n) => {
                           const isApproved = n.type === 'approved';
+                          const isJob = n.type === 'job' || Boolean(n.jobId);
                           return (
                             <div
                               key={n.id}
@@ -210,7 +213,9 @@ export const Navbar = () => {
                             >
                               <div className="flex items-start gap-2.5">
                                 <div className="mt-0.5 shrink-0">
-                                  {isApproved ? (
+                                  {isJob ? (
+                                    <Briefcase className="w-4 h-4 text-[#B7F34A]" />
+                                  ) : isApproved ? (
                                     <CheckCircle2 className="w-4 h-4 text-[#B7F34A]" />
                                   ) : (
                                     <XCircle className="w-4 h-4 text-rose-400" />
@@ -229,7 +234,7 @@ export const Navbar = () => {
                                     {n.message}
                                   </p>
                                   <span className="text-[9px] text-[#9FB0AD]/60 font-mono mt-1 block">
-                                    Click to view in timeline
+                                    {isJob ? 'Click to view application status' : 'Click to view in timeline'}
                                   </span>
                                 </div>
                               </div>

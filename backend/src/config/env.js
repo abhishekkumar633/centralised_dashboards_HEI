@@ -55,3 +55,12 @@ for (const envPath of envPaths) {
   }
   applyRawMongoUriFromFile(envPath);
 }
+
+for (const key of ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'MAIL_FROM']) {
+  if (process.env[key]) {
+    process.env[key] = stripWrappingQuotes(process.env[key]);
+  }
+}
+if (process.env.SMTP_PASS) {
+  process.env.SMTP_PASS = process.env.SMTP_PASS.replace(/\s+/g, '');
+}

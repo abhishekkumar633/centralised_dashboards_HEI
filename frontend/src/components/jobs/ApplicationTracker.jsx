@@ -13,7 +13,7 @@ import { useJobs } from '../../context/JobsContext';
 
 const PIPELINE_STEPS = ['Applied', 'Shortlisted', 'Interviewing', 'Hired'];
 
-export const ApplicationTracker = ({ applications = [] }) => {
+export const ApplicationTracker = ({ applications = [], highlightedApplicationId }) => {
   const { getJobById } = useJobs();
 
   if (!applications || applications.length === 0) {
@@ -49,9 +49,14 @@ export const ApplicationTracker = ({ applications = [] }) => {
         return (
           <motion.div
             key={app.id}
+            id={`application-${app.id}`}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-[24px] bg-[#1E2B2A] border border-white/[0.08] p-5 sm:p-6 hover:border-white/15 transition-all"
+            className={`rounded-[24px] bg-[#1E2B2A] border p-5 sm:p-6 hover:border-white/15 transition-all ${
+              highlightedApplicationId === app.id
+                ? 'border-[#B7F34A]/60 shadow-[0_0_24px_rgba(183,243,74,0.18)]'
+                : 'border-white/[0.08]'
+            }`}
           >
             {/* Header: Title, Company, Applied Date, Match Score */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">

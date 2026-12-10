@@ -97,11 +97,17 @@ export const RecruiterDashboard = () => {
 
   const handleStatusChange = async (applicationId, newStatus) => {
     try {
-      await updateApplicationStatus(applicationId, newStatus);
+      const { alert } = await updateApplicationStatus(applicationId, newStatus);
+      const emailNote =
+        alert?.email === 'sent'
+          ? 'In-app and email alerts were sent to the candidate.'
+          : alert?.email === 'failed'
+            ? 'In-app alert created. Email failed to send — check SMTP settings.'
+            : 'In-app alert created. Email skipped because SMTP is not configured.';
       handleShowToast({
         type: 'success',
-        title: 'Applicant pipeline updated',
-        message: `Candidate status moved to "${newStatus}".`,
+        title: `Status moved to ${newStatus}`,
+        message: emailNote,
       });
     } catch (err) {
       handleShowToast({

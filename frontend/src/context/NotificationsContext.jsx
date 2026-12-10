@@ -34,7 +34,7 @@ export function NotificationsProvider({ children }) {
     window.addEventListener('focus', onFocus);
     const timer = window.setInterval(() => {
       refreshNotifications().catch(() => {});
-    }, 20000);
+    }, 8000);
 
     return () => {
       cancelled = true;

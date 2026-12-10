@@ -3,6 +3,7 @@ import { Application } from '../models/Application.js';
 import { Job } from '../models/Job.js';
 import { protect, authorize } from '../middleware/auth.js';
 import { asyncHandler } from '../middleware/error.js';
+import { notifyApplicationStatusChange } from '../utils/applicationAlerts.js';
 
 const router = Router();
 
@@ -47,9 +48,25 @@ router.patch(
       return res.status(403).json({ message: 'You can only update applicants for your postings.' });
     }
 
+    const previousStatus = application.status;
+    if (previousStatus === newStatus) {
+      return res.json({
+        application: application.toObject({ versionKey: false }),
+        alert: { inApp: false, email: 'skipped' },
+      });
+    }
+
     application.status = newStatus;
     await application.save();
-    res.json({ application: application.toObject({ versionKey: false }) });
+
+    const alert = await notifyApplicationStatusChange({
+      application,
+      job,
+      previousStatus,
+      newStatus,
+    });
+
+    res.json({ application: application.toObject({ versionKey: false }), alert });
   })
 );
 

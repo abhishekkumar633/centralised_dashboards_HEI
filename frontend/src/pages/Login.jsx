@@ -194,7 +194,7 @@ export const Login = () => {
     student: {
       icon: GraduationCap,
       title: 'Student Credential Portal',
-      helperText: 'Access verified records, view AI skill-gap insights, and manage proof portfolios.',
+      helperText: 'Access verified records, apply to matched jobs, and manage proof portfolios.',
       emailPlaceholder: 'aarav.sharma@nitsri.ac.in (College ID / Email)',
     },
     recruiter: {
@@ -330,9 +330,9 @@ export const Login = () => {
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-[#F3F1EA]">AI skill-gap insights</h4>
+                  <h4 className="text-xs font-semibold text-[#F3F1EA]">Verified job matching</h4>
                   <p className="text-[11px] text-[#9FB0AD] mt-1">
-                    Vectorized matching against live industry benchmarks.
+                    Ranked vacancies based on your approved institutional skills.
                   </p>
                 </div>
               </div>
