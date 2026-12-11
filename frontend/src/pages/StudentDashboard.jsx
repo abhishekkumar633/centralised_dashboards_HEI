@@ -3,7 +3,6 @@ import confetti from 'canvas-confetti';
 import { 
   Building2, 
   Hash, 
-  Share2,
   Briefcase,
   Search,
   Sparkles,
@@ -15,7 +14,6 @@ import { Footer } from '../components/Footer';
 import { StatCard } from '../components/StatCard';
 import { UploadCard } from '../components/UploadCard';
 import { Timeline } from '../components/Timeline';
-import { PortfolioQR } from '../components/PortfolioQR';
 import { ProofModal } from '../components/ProofModal';
 import { NotificationToast } from '../components/NotificationToast';
 import { JobCard } from '../components/jobs/JobCard';
@@ -388,24 +386,10 @@ export const StudentDashboard = () => {
               >
                 <span>Upload achievement →</span>
               </button>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection('portfolio-section')}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E2B2A] hover:bg-[#253735] text-[#F3F1EA] border border-white/[0.12] hover:border-white/25 font-medium text-xs transition-all cursor-pointer hover:translate-y-[-1px]"
-              >
-                <Share2 className="w-3.5 h-3.5 text-[#B7F34A]" />
-                <span>Share my portfolio</span>
-              </button>
             </div>
           </div>
 
-          {/* Stat Cards Row & Verified Score Ring */}
-          <StatCard
-            activities={activities}
-            verifiedScore={student.verifiedScore || 94}
-            recommendedJobsCount={recommendedCount}
-          />
+          <StatCard activities={activities} />
         </section>
 
         {/* =========================================================================
@@ -441,7 +425,7 @@ export const StudentDashboard = () => {
                 Jobs picked <span className="italic text-[#B7F34A]">for you.</span>
               </h2>
               <p className="text-xs sm:text-sm text-[#9FB0AD] mt-1">
-                Ranked using your approved J&K EduLedger activities (70% core required + 30% preferred).
+                Ranked using your faculty-approved activities (70% required skills + 30% preferred).
               </p>
             </div>
 
@@ -602,11 +586,6 @@ export const StudentDashboard = () => {
             />
           </div>
         </section>
-
-        {/* =========================================================================
-            SECTION 6: VERIFIED PORTFOLIO / RECRUITER LINK
-           ========================================================================= */}
-        <PortfolioQR student={student} onShowToast={handleShowToast} />
       </main>
 
       {/* Proof Modal for Inspecting Certificates & Blockchain Hashes */}
@@ -667,7 +646,7 @@ export const StudentDashboard = () => {
             </div>
 
             <p className="text-xs text-[#9FB0AD] mb-4 leading-relaxed">
-              You are submitting your tamper-proof institutional credentials to{' '}
+              You are submitting your faculty-approved credentials to{' '}
               <strong className="text-[#F3F1EA]">{confirmApplyJob.company}</strong>.
             </p>
 

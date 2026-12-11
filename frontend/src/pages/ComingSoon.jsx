@@ -106,7 +106,7 @@ export const ComingSoon = () => {
           <p className="text-sm text-[#9FB0AD] max-w-lg mx-auto leading-relaxed mb-8">
             {isAdmin
               ? 'We are calibrating the automated NAAC Criterion 5 and NIRF institutional export engine for Higher Education Institutions across Jammu & Kashmir.'
-              : 'Direct candidate verification APIs, ATS integrations, and batch blockchain proof audits for technical hiring teams are launching shortly.'}
+              : 'Direct candidate search, application tracking, and hiring-team tools are launching shortly.'}
           </p>
 
           {/* Feature Highlights Grid */}
@@ -125,8 +125,8 @@ export const ComingSoon = () => {
                 </div>
                 <div className="p-4 rounded-2xl bg-[#172120] border border-white/[0.06]">
                   <ShieldCheck className="w-5 h-5 text-[#B7F34A] mb-2" />
-                  <h4 className="text-xs font-semibold text-[#F3F1EA]">State EduLedger</h4>
-                  <p className="text-[11px] text-[#9FB0AD] mt-1">Govt. PoA node consensus monitoring.</p>
+                  <h4 className="text-xs font-semibold text-[#F3F1EA]">Institutional records</h4>
+                  <p className="text-[11px] text-[#9FB0AD] mt-1">Faculty-approved activity history.</p>
                 </div>
               </>
             ) : (

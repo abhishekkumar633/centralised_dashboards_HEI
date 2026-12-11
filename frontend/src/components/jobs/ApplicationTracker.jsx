@@ -26,8 +26,7 @@ export const ApplicationTracker = ({ applications = [], highlightedApplicationId
           No job applications submitted yet
         </h4>
         <p className="text-xs text-[#9FB0AD] max-w-md mt-1 leading-relaxed">
-          Explore your recommended positions above and apply using your tamper-proof J&K
-          EduLedger verified skill profile.
+          Explore the positions above and apply with your faculty-approved skill profile.
         </p>
       </div>
     );

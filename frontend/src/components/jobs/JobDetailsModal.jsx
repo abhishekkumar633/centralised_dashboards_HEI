@@ -150,7 +150,7 @@ export const JobDetailsModal = ({
                   Verified Skill Match Score
                 </p>
                 <p className="text-[11px] text-[#9FB0AD]">
-                  Calculated against your approved J&K EduLedger activities.
+                  Calculated against your faculty-approved activities.
                 </p>
               </div>
             </div>

@@ -340,8 +340,8 @@ export function AdminDashboard() {
 
       showToast({
         type: 'success',
-        title: 'Credential Approved & Hash Minted!',
-        message: `Ledger Proof: ${shortHash} on Govt. J&K EduLedger.`
+        title: 'Credential approved',
+        message: `The achievement is now marked approved. Reference ${shortHash}.`
       });
 
       // Auto-advance to next pending item if available
@@ -437,8 +437,8 @@ export function AdminDashboard() {
       'Category',
       'Date',
       'Skills Awarded',
-      'File Checksum (SHA-256)',
-      'Blockchain Proof Hash',
+      'File reference',
+      'Verification reference',
       'Reviewed By',
       'Reviewed At'
     ].map(csvCell);
@@ -515,8 +515,8 @@ export function AdminDashboard() {
             {/* Subtext */}
             <p className="text-xs sm:text-sm text-[#9FB0AD] mt-2 max-w-2xl font-sans">
               Welcome back, <span className="text-[#F3F1EA] font-medium">{adminName}</span>. Review
-              student achievement proofs, digitally sign and mint on-chain verification digests, and
-              streamline institutional NAAC/NIRF accreditation.
+              student achievement proofs, approve or reject them, and
+              support institutional NAAC/NIRF records.
             </p>
           </div>
 
@@ -537,13 +537,13 @@ export function AdminDashboard() {
             {/* Approved */}
             <div className="rounded-[22px] bg-[#1E2B2A] border border-[#B7F34A]/25 p-4 relative overflow-hidden shadow-sm">
               <div className="flex items-center justify-between text-xs text-[#B7F34A] mb-2">
-                <span className="font-medium">Approved & Minted</span>
+                <span className="font-medium">Approved</span>
                 <CheckCircle2 className="w-4 h-4 text-[#B7F34A]" />
               </div>
               <div className="text-2xl sm:text-3xl font-serif font-bold text-[#F3F1EA]">
                 {stats.approved}
               </div>
-              <p className="text-[11px] text-[#9FB0AD] mt-1">Tamper-proof on-chain</p>
+              <p className="text-[11px] text-[#9FB0AD] mt-1">Faculty approved</p>
             </div>
 
             {/* Rejected */}
@@ -1022,7 +1022,7 @@ export function AdminDashboard() {
                   <div className="bg-[#172120] rounded-2xl p-4 border border-white/[0.06]">
                     <div className="flex items-center justify-between mb-1.5 text-xs">
                       <span className="text-[10px] uppercase font-mono text-[#9FB0AD]">
-                        File Binary Checksum (SHA-256)
+                        Uploaded file reference
                       </span>
                       {selectedActivity.fileHash && (
                         <button
@@ -1115,7 +1115,7 @@ export function AdminDashboard() {
                       <div className="mb-2">
                         <span className="text-xs font-semibold text-[#F3F1EA] flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5 text-[#B7F34A]" />
-                          Verified Skills to Award (Minted to Student Record)
+                          Verified skills to award
                         </span>
                         <p className="text-[11px] text-[#9FB0AD] mt-0.5">
                           Admin can add or remove verified skills from the accredited vocabulary. At
@@ -1138,7 +1138,7 @@ export function AdminDashboard() {
                     <div className="bg-[#172120] rounded-2xl p-4 sm:p-5 border border-[#B7F34A]/25">
                       <div className="flex items-center gap-2 text-xs font-semibold text-[#B7F34A] mb-2">
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>Approved & Ledger Proof Minted</span>
+                        <span>Approved by faculty</span>
                       </div>
                       <p className="text-xs text-[#9FB0AD]">
                         Reviewed by <span className="text-[#F3F1EA]">{selectedActivity.reviewedBy}</span> on{' '}
@@ -1160,7 +1160,7 @@ export function AdminDashboard() {
                       {selectedActivity.proof?.hash && (
                         <div className="mt-3 pt-3 border-t border-white/[0.06]">
                           <span className="text-[10px] font-mono uppercase text-[#9FB0AD] block mb-1">
-                            Ledger Proof Hash:
+                            Verification reference:
                           </span>
                           <div className="p-2 rounded-lg bg-[#121817] font-mono text-[11px] text-[#B7F34A] break-all select-all">
                             {selectedActivity.proof.hash}
@@ -1202,12 +1202,12 @@ export function AdminDashboard() {
                             {isApproving ? (
                               <>
                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                <span>Minting Hash to Ledger...</span>
+                                <span>Approving...</span>
                               </>
                             ) : (
                               <>
                                 <ShieldCheck className="w-4 h-4" />
-                                <span>Approve & Mint Hash</span>
+                                <span>Approve</span>
                               </>
                             )}
                           </button>

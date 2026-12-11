@@ -134,7 +134,7 @@ export const ApplicantCard = ({
           <div className="mt-3.5 flex items-center gap-2 text-xs text-[#9FB0AD]">
             <ShieldCheck className="w-4 h-4 text-[#B7F34A]" />
             <span>
-              <strong className="text-[#F3F1EA]">{verifiedCount}</strong> on-chain verified
+              <strong className="text-[#F3F1EA]">{verifiedCount}</strong> faculty-approved
               credentials
             </span>
           </div>
@@ -252,9 +252,9 @@ export const ApplicantCard = ({
 
               {/* Demo Notice Banner */}
               <div className="p-3 rounded-2xl bg-[#172120] border border-amber-500/20 text-xs text-amber-300/90 mb-6 flex items-center justify-between">
-                <span>Demo data: not a live blockchain record</span>
+                <span>Faculty-reviewed activity record</span>
                 <span className="font-mono text-[10px] text-[#9FB0AD]">
-                  Govt. J&K EduLedger Protocol
+                  Institutional verification desk
                 </span>
               </div>
 

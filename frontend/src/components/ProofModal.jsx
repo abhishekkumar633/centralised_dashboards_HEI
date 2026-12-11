@@ -23,8 +23,6 @@ export const ProofModal = ({ item, isOpen, onClose }) => {
   const reviewer = item.reviewedBy || item.approver || 'Dr. Farooq Ahmad (Dean of Academic Affairs)';
   const approvalTimestamp = item.proof?.timestamp || item.reviewedAt || item.timestamp || item.date;
   const fileHash = item.fileHash || null;
-  const blockNumber = item.proof?.blockNumber ? `Block #${item.proof.blockNumber.toLocaleString()}` : item.blockNumber || 'Block #1,849,204';
-  const network = item.proof?.network || item.network || 'Govt. J&K EduLedger (Proof-of-Authority)';
 
   const handleCopyProofHash = () => {
     navigator.clipboard.writeText(proofHash);
@@ -68,13 +66,7 @@ export const ProofModal = ({ item, isOpen, onClose }) => {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[#B7F34A] bg-[#B7F34A]/10 px-2 py-0.5 rounded-full border border-[#B7F34A]/20">
-                    On-Chain Verified Record
-                  </span>
-                  <span className="text-[11px] font-mono text-[#9FB0AD]">
-                    {blockNumber}
-                  </span>
-                  <span className="text-[10px] text-[#9FB0AD]/60 font-mono italic">
-                    (Demo data: not a live blockchain record)
+                    Faculty-approved record
                   </span>
                 </div>
                 <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#F3F1EA] mt-1">
@@ -156,14 +148,14 @@ export const ProofModal = ({ item, isOpen, onClose }) => {
                     {item.fileName || 'certificate_proof.pdf'}
                   </p>
                   <p className="text-xs text-[#9FB0AD] mt-1">
-                    Official PDF Document · Digital Cryptographic Hash Verified
+                    Official document submitted for faculty review
                   </p>
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                     <span className="text-[11px] px-2.5 py-1 rounded-full bg-[#1E2B2A] text-[#9FB0AD] border border-white/[0.08]">
                       {item.category} Credential
                     </span>
                     <span className="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-[#B7F34A] border border-[#B7F34A]/20">
-                      SHA-256 Checksum Verified
+                      Faculty review record
                     </span>
                   </div>
                 </div>
@@ -203,10 +195,10 @@ export const ProofModal = ({ item, isOpen, onClose }) => {
             <div className="bg-[#15201F] rounded-2xl p-5 border border-[#B7F34A]/20 shadow-[0_0_20px_rgba(183,243,74,0.05)]">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#B7F34A] flex items-center gap-1.5">
-                  <Cpu className="w-4 h-4" /> SHA-256 Ledger Provenance
+                  <Cpu className="w-4 h-4" /> Faculty verification record
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-[#B7F34A]">
-                  Consensus Confirmed
+                  Approved
                 </span>
               </div>
 
@@ -214,7 +206,7 @@ export const ProofModal = ({ item, isOpen, onClose }) => {
                 {/* Minted Blockchain Proof Hash */}
                 <div>
                   <div className="text-[10px] text-[#9FB0AD] uppercase mb-1 flex items-center justify-between">
-                    <span>Minted Ledger Digest (SHA-256 Proof)</span>
+                    <span>Verification reference</span>
                     <button
                       onClick={handleCopyProofHash}
                       className="inline-flex items-center gap-1 text-[#B7F34A] hover:underline cursor-pointer"
@@ -226,16 +218,13 @@ export const ProofModal = ({ item, isOpen, onClose }) => {
                   <div className="p-2.5 rounded-xl bg-[#101716] border border-white/[0.08] text-[#F3F1EA] text-[11px] break-all select-all">
                     {proofHash}
                   </div>
-                  <div className="text-[10px] text-[#9FB0AD]/60 font-mono italic mt-1">
-                    Demo data: not a live blockchain record
-                  </div>
                 </div>
 
                 {/* Raw File Checksum Hash */}
                 <div>
                   <div className="text-[10px] text-[#9FB0AD] uppercase mb-1 flex items-center justify-between">
                     <span className="flex items-center gap-1">
-                      <FileCode className="w-3 h-3 text-[#B7F34A]" /> Raw File Binary Checksum (fileHash)
+                      <FileCode className="w-3 h-3 text-[#B7F34A]" /> Uploaded file reference
                     </span>
                     {fileHash && (
                       <button
@@ -255,11 +244,11 @@ export const ProofModal = ({ item, isOpen, onClose }) => {
                 {/* Network & Timestamp */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] pt-1 border-t border-white/[0.04]">
                   <div>
-                    <span className="text-[#9FB0AD] block">Network Node:</span>
-                    <span className="text-[#F3F1EA]">{network}</span>
+                    <span className="text-[#9FB0AD] block">Reviewed by:</span>
+                    <span className="text-[#F3F1EA]">Faculty verification desk</span>
                   </div>
                   <div>
-                    <span className="text-[#9FB0AD] block">Block Timestamp:</span>
+                    <span className="text-[#9FB0AD] block">Approved on:</span>
                     <span className="text-[#F3F1EA]">{approvalTimestamp}</span>
                   </div>
                 </div>
@@ -293,7 +282,7 @@ export const ProofModal = ({ item, isOpen, onClose }) => {
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] text-xs font-medium text-[#F3F1EA] transition-colors cursor-pointer"
             >
               <Copy className="w-3.5 h-3.5 text-[#B7F34A]" />
-              {copiedProofHash ? 'Hash Copied!' : 'Copy Verification Hash'}
+              {copiedProofHash ? 'Reference copied' : 'Copy verification reference'}
             </button>
 
             <button

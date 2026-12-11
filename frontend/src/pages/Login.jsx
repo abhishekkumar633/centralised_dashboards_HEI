@@ -5,12 +5,10 @@ import {
   ShieldCheck, 
   GraduationCap, 
   Briefcase, 
-  Lock, 
   Eye, 
   EyeOff, 
   CheckCircle2, 
   Sparkles, 
-  QrCode, 
   AlertCircle,
   Loader2
 } from 'lucide-react';
@@ -200,7 +198,7 @@ export const Login = () => {
     recruiter: {
       icon: Briefcase,
       title: 'Recruiter Verification Desk',
-      helperText: 'Inspect tamper-proof student profiles and verify cryptographic SHA-256 signatures.',
+      helperText: 'Review faculty-approved student profiles and the credentials attached to each application.',
       emailPlaceholder: 'recruiter@company.com (Work Email)',
     },
     admin: {
@@ -295,12 +293,12 @@ export const Login = () => {
 
               {/* Subtext */}
               <p className="text-[#9FB0AD] text-sm sm:text-base mt-4 max-w-lg leading-relaxed font-sans font-light">
-                One trusted record of your academics, sports, clubs and technical wins, approved by faculty and secured with blockchain.
+                One trusted record of your academics, sports, clubs and technical wins, reviewed by faculty before it is shared with recruiters.
               </p>
             </div>
 
             {/* 3 Feature Chips/Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <div className="rounded-2xl bg-[#1E2B2A]/90 border border-white/[0.08] p-4 flex flex-col justify-between hover:border-[#B7F34A]/30 transition-all group">
                 <div className="w-8 h-8 rounded-xl bg-[#B7F34A]/10 text-[#B7F34A] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                   <CheckCircle2 className="w-4 h-4" />
@@ -309,18 +307,6 @@ export const Login = () => {
                   <h4 className="text-xs font-semibold text-[#F3F1EA]">Faculty-approved</h4>
                   <p className="text-[11px] text-[#9FB0AD] mt-1">
                     Multi-tier institutional sign-off with audit trail.
-                  </p>
-                </div>
-              </div>
-
-              <div className="rounded-2xl bg-[#1E2B2A]/90 border border-white/[0.08] p-4 flex flex-col justify-between hover:border-[#B7F34A]/30 transition-all group">
-                <div className="w-8 h-8 rounded-xl bg-[#B7F34A]/10 text-[#B7F34A] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                  <QrCode className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-[#F3F1EA]">Blockchain-verified QR</h4>
-                  <p className="text-[11px] text-[#9FB0AD] mt-1">
-                    SHA-256 hashed records viewable by recruiters.
                   </p>
                 </div>
               </div>
@@ -638,13 +624,6 @@ export const Login = () => {
                 </button>
               </form>
 
-              {/* Bottom Security Note */}
-              <div className="mt-5 pt-4 border-t border-white/[0.06] text-center">
-                <p className="text-[10px] text-[#9FB0AD] flex items-center justify-center gap-1.5">
-                  <Lock className="w-3 h-3 text-[#B7F34A]" />
-                  <span>Protected by SHA-256 hashing and role-based access.</span>
-                </p>
-              </div>
             </motion.div>
           </div>
         </div>

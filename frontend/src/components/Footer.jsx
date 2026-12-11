@@ -20,7 +20,6 @@ export const Footer = () => {
             <span className="hover:text-[#F3F1EA] cursor-pointer transition-colors">Privacy Policy</span>
             <span className="hover:text-[#F3F1EA] cursor-pointer transition-colors">Terms of Service</span>
             <span className="hover:text-[#F3F1EA] cursor-pointer transition-colors">NAAC & NIRF Credit Matrix</span>
-            <span className="hover:text-[#F3F1EA] cursor-pointer transition-colors">Blockchain Node Status</span>
             <span className="hover:text-[#F3F1EA] cursor-pointer transition-colors">J&K Smart Ed Portal</span>
           </div>
         </div>
@@ -30,9 +29,9 @@ export const Footer = () => {
             © 2026 SkillVault · Department of Higher Education, Government of Jammu & Kashmir (SIH25093).
           </p>
           <div className="flex items-center gap-2 text-[#9FB0AD]/70">
-            <span>Secured with SHA-256 Ledger</span>
+            <span>Faculty-reviewed credentials</span>
             <span>·</span>
-            <span>Zero-Trust Credentialing</span>
+            <span>Role-based access</span>
           </div>
         </div>
       </div>

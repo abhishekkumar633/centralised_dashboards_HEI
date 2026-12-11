@@ -178,7 +178,7 @@ export const RecruiterDashboard = () => {
                 </span>
                 <span className="hidden sm:inline text-white/20">·</span>
                 <span className="text-[#9FB0AD]">
-                  Govt. J&K EduLedger Direct Talent Pipeline
+                  Faculty-approved talent pipeline
                 </span>
               </p>
             </div>
@@ -408,7 +408,7 @@ export const RecruiterDashboard = () => {
                 </span>
               </h2>
               <p className="text-xs text-[#9FB0AD] mt-1">
-                Sorted by AI algorithmic match against the student's verified J&K EduLedger proofs.
+                Sorted by match against the student's faculty-approved skills.
               </p>
             </div>
 

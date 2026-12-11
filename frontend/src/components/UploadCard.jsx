@@ -236,7 +236,7 @@ const downscaleImage = (imageFile, maxDim = 1200, quality = 0.8) => {
             </h2>
             <p className="text-xs text-[#9FB0AD] mt-1">
               Submit certificates, contest citations, research preprints, or sports citations for
-              faculty blockchain verification.
+              faculty review.
             </p>
           </div>
         </div>
@@ -327,7 +327,7 @@ const downscaleImage = (imageFile, maxDim = 1200, quality = 0.8) => {
                     Supports PDF citations, scanned certificates, and photo credentials (under 10MB)
                   </p>
                   <div className="mt-2 text-[10px] text-[#9FB0AD]/60 font-mono">
-                    Direct SHA-256 client hashing before departmental review
+                    Your department reviews the file before it is approved
                   </div>
                 </div>
               )}

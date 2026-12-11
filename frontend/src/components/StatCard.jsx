@@ -5,10 +5,7 @@ import {
   CheckCircle2, 
   Clock, 
   XCircle, 
-  ShieldCheck, 
-  TrendingUp, 
-  Sparkles,
-  Briefcase
+  TrendingUp
 } from 'lucide-react';
 
 // Animated counter hook
@@ -36,7 +33,7 @@ const useCounter = (end, duration = 1200) => {
   return count;
 };
 
-export const StatCard = ({ activities = [], verifiedScore = 94, recommendedJobsCount }) => {
+export const StatCard = ({ activities = [] }) => {
   const total = activities.length;
   const approved = activities.filter((a) => a.status === 'Approved').length;
   const pending = activities.filter((a) => a.status === 'Pending').length;
@@ -46,17 +43,10 @@ export const StatCard = ({ activities = [], verifiedScore = 94, recommendedJobsC
   const countApproved = useCounter(approved);
   const countPending = useCounter(pending);
   const countRejected = useCounter(rejected);
-  const countScore = useCounter(verifiedScore);
-
-  // SVG circular gauge math
-  const radius = 42;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (verifiedScore / 100) * circumference;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 my-8">
-      {/* 4 Stat Cards */}
-      <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+    <div className="my-8">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {/* Total Activities */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
@@ -103,7 +93,7 @@ export const StatCard = ({ activities = [], verifiedScore = 94, recommendedJobsC
               {countApproved}
             </div>
             <div className="text-[11px] text-[#9FB0AD] mt-1">
-              On-chain verified
+              Faculty approved
             </div>
           </div>
         </motion.div>
@@ -158,72 +148,6 @@ export const StatCard = ({ activities = [], verifiedScore = 94, recommendedJobsC
           </div>
         </motion.div>
       </div>
-
-      {/* Verified Score Ring Card */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, delay: 0.2 }}
-        className="lg:col-span-4 rounded-[28px] bg-gradient-to-br from-[#1E2B2A] to-[#182423] border border-[#B7F34A]/25 p-6 flex items-center justify-between shadow-[0_0_30px_rgba(183,243,74,0.08)] relative overflow-hidden"
-      >
-        <div className="flex-1 pr-4">
-          <div className="flex items-center gap-1.5 text-xs text-[#B7F34A] font-medium mb-1">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Institutional Metric</span>
-          </div>
-          <h3 className="font-serif text-lg font-semibold text-[#F3F1EA]">
-            Verified <span className="italic text-[#B7F34A]">Score</span>
-          </h3>
-          <p className="text-xs text-[#9FB0AD] mt-1">
-            Weighted index based on NAAC Criterion 5 & peer benchmarks.
-          </p>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#172120] border border-white/[0.08] text-[10px] text-[#B7F34A]">
-              <ShieldCheck className="w-3 h-3" />
-              <span>Top 5% Cohort Rank</span>
-            </div>
-            {recommendedJobsCount !== undefined && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#172120] border border-[#B7F34A]/30 text-[10px] text-[#B7F34A]">
-                <Briefcase className="w-3 h-3" />
-                <span>{recommendedJobsCount} Matched Openings</span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Circular Progress Gauge */}
-        <div className="relative w-28 h-28 flex items-center justify-center shrink-0">
-          <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-            {/* Background Circle */}
-            <circle
-              cx="50"
-              cy="50"
-              r={radius}
-              className="stroke-[#243534]"
-              strokeWidth="9"
-              fill="transparent"
-            />
-            {/* Animated Progress Circle */}
-            <circle
-              cx="50"
-              cy="50"
-              r={radius}
-              className="stroke-[#B7F34A] transition-all duration-1000 ease-out"
-              strokeWidth="9"
-              strokeDasharray={circumference}
-              strokeDashoffset={strokeDashoffset}
-              strokeLinecap="round"
-              fill="transparent"
-            />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="font-serif text-2xl font-bold text-[#F3F1EA] leading-none">
-              {countScore}
-            </span>
-            <span className="text-[10px] text-[#9FB0AD] font-mono mt-0.5">/ 100</span>
-          </div>
-        </div>
-      </motion.div>
     </div>
   );
 };

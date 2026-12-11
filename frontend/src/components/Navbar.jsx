@@ -6,7 +6,6 @@ import {
   User, 
   ChevronDown, 
   Sparkles, 
-  ExternalLink,
   Bell,
   CheckCircle2,
   XCircle,
@@ -123,13 +122,6 @@ export const Navbar = () => {
               className="px-4 py-1.5 text-xs font-medium text-[#9FB0AD] hover:text-[#F3F1EA] hover:bg-white/[0.04] rounded-full transition-colors cursor-pointer"
             >
               Jobs
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('portfolio-section')}
-              className="px-4 py-1.5 text-xs font-medium text-[#9FB0AD] hover:text-[#F3F1EA] hover:bg-white/[0.04] rounded-full transition-colors cursor-pointer"
-            >
-              Portfolio & QR
             </button>
           </nav>
         ) : (
@@ -319,19 +311,7 @@ export const Navbar = () => {
                           <Sparkles className="w-3.5 h-3.5 text-[#B7F34A]" />
                           Admin Verification Desk
                         </Link>
-                      ) : isStudentPage ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDropdownOpen(false);
-                            scrollToSection('portfolio-section');
-                          }}
-                          className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#F3F1EA] hover:bg-white/[0.05] rounded-xl transition-colors cursor-pointer"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5 text-[#B7F34A]" />
-                          View Public Portfolio
-                        </button>
-                      ) : (
+                      ) : isStudentPage ? null : (
                         <Link
                           to="/student"
                           onClick={() => setDropdownOpen(false)}
